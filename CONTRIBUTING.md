@@ -169,31 +169,7 @@ git push origin feature-name
 
 ### NewsItem Structure
 
-Each source should return an array of objects that conform to the `NewsItem` interface:
-
-```typescript
-interface NewsItem {
-  id: string | number // Unique identifier for the item
-  title: string // Title of the news item
-  url: string // URL to the full content
-  mobileUrl?: string // Optional mobile-specific URL
-  pubDate?: number | string // Publication date
-  extra?: {
-    hover?: string // Text to display on hover
-    date?: number | string // Formatted date
-    info?: false | string // Additional information
-    diff?: number // Time difference
-    icon?:
-      | false
-      | string
-      | {
-        // Icon for the item
-        url: string
-        scale: number
-      }
-  }
-}
-```
+Each source returns items matching [`NewsItem`](./shared/types.ts). Run `npm run typecheck` to check the implementation.
 
 ## Code Style
 
